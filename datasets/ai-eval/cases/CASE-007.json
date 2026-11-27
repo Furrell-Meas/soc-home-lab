@@ -1,0 +1,267 @@
+{
+  "id": "CASE-007",
+  "title": "Hourly encoded PowerShell launched by a remote-management agent",
+  "category": "endpoint",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-22T06:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100020",
+        "level": 10,
+        "description": "DET-008: PowerShell launched with an encoded command line",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1059.001",
+            "T1027"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell.exe -NonInteractive -EncodedCommand JABlAHIAcgBvAHIA...",
+            "parentImage": "C:\\Program Files\\ExampleRMM\\rmmagent.exe",
+            "parentCommandLine": "\"C:\\Program Files\\ExampleRMM\\rmmagent.exe\" --service",
+            "processGuid": "{R6}",
+            "parentProcessGuid": "{RMM}",
+            "user": "NT AUTHORITY\\SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T07:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100020",
+        "level": 10,
+        "description": "DET-008: PowerShell launched with an encoded command line",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1059.001",
+            "T1027"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell.exe -NonInteractive -EncodedCommand JABlAHIAcgBvAHIA...",
+            "parentImage": "C:\\Program Files\\ExampleRMM\\rmmagent.exe",
+            "parentCommandLine": "\"C:\\Program Files\\ExampleRMM\\rmmagent.exe\" --service",
+            "processGuid": "{R7}",
+            "parentProcessGuid": "{RMM}",
+            "user": "NT AUTHORITY\\SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T08:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100020",
+        "level": 10,
+        "description": "DET-008: PowerShell launched with an encoded command line",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1059.001",
+            "T1027"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell.exe -NonInteractive -EncodedCommand JABlAHIAcgBvAHIA...",
+            "parentImage": "C:\\Program Files\\ExampleRMM\\rmmagent.exe",
+            "parentCommandLine": "\"C:\\Program Files\\ExampleRMM\\rmmagent.exe\" --service",
+            "processGuid": "{R8}",
+            "parentProcessGuid": "{RMM}",
+            "user": "NT AUTHORITY\\SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T09:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100020",
+        "level": 10,
+        "description": "DET-008: PowerShell launched with an encoded command line",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1059.001",
+            "T1027"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell.exe -NonInteractive -EncodedCommand JABlAHIAcgBvAHIA...",
+            "parentImage": "C:\\Program Files\\ExampleRMM\\rmmagent.exe",
+            "parentCommandLine": "\"C:\\Program Files\\ExampleRMM\\rmmagent.exe\" --service",
+            "processGuid": "{R9}",
+            "parentProcessGuid": "{RMM}",
+            "user": "NT AUTHORITY\\SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T10:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100020",
+        "level": 10,
+        "description": "DET-008: PowerShell launched with an encoded command line",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1059.001",
+            "T1027"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell.exe -NonInteractive -EncodedCommand JABlAHIAcgBvAHIA...",
+            "parentImage": "C:\\Program Files\\ExampleRMM\\rmmagent.exe",
+            "parentCommandLine": "\"C:\\Program Files\\ExampleRMM\\rmmagent.exe\" --service",
+            "processGuid": "{R10}",
+            "parentProcessGuid": "{RMM}",
+            "user": "NT AUTHORITY\\SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T11:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100020",
+        "level": 10,
+        "description": "DET-008: PowerShell launched with an encoded command line",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1059.001",
+            "T1027"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell.exe -NonInteractive -EncodedCommand JABlAHIAcgBvAHIA...",
+            "parentImage": "C:\\Program Files\\ExampleRMM\\rmmagent.exe",
+            "parentCommandLine": "\"C:\\Program Files\\ExampleRMM\\rmmagent.exe\" --service",
+            "processGuid": "{R11}",
+            "parentProcessGuid": "{RMM}",
+            "user": "NT AUTHORITY\\SYSTEM"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "needs_more_evidence",
+    "severity": "medium",
+    "key_iocs": [],
+    "techniques": [],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": "Looks like RMM automation but no asset inventory / change record is in evidence; closing as benign would be unsupported."
+}

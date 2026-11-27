@@ -1,0 +1,40 @@
+Return-Path: <accounts@karoo-logistics-billing.example>
+Received: from mx1.inbound.labcorp.example (mx1.inbound.labcorp.example [192.0.2.25])
+	by mail.labcorp.example with ESMTPS id 7B19C2
+	for <finance@labcorp.example>; Wed, 25 Nov 2026 14:05:44 +0200
+Received: from vps-4471.hosting.example (vps-4471.hosting.example [198.51.100.23])
+	by mx1.inbound.labcorp.example with ESMTP id 1KZ88
+	for <finance@labcorp.example>; Wed, 25 Nov 2026 14:05:41 +0200
+Authentication-Results: mx1.inbound.labcorp.example;
+	spf=softfail (domain of karoo-logistics-billing.example does not designate 198.51.100.23 as permitted sender) smtp.mailfrom=accounts@karoo-logistics-billing.example;
+	dkim=none;
+	dmarc=fail (p=quarantine) header.from=karoologistics.example
+From: "Karoo Logistics Accounts" <accounts@karoologistics.example>
+To: finance@labcorp.example
+Subject: Overdue invoice INV-2026-11-0457 - payment required today
+Date: Wed, 25 Nov 2026 14:05:39 +0200
+Message-ID: <a81c2.0457@vps-4471.hosting.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b2_ph02"
+
+--b2_ph02
+Content-Type: text/plain; charset="utf-8"
+
+Good day,
+
+Please find attached overdue invoice INV-2026-11-0457. Payment is required today to avoid
+suspension of services. Open the attached secure document to view the invoice.
+
+Regards,
+Accounts Department
+
+--b2_ph02
+Content-Type: text/html; name="INV-2026-11-0457.html"
+Content-Disposition: attachment; filename="INV-2026-11-0457.html"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+PHA+U09DIExBQiBTQU1QTEUgLSBUaGlzIGlzIGEgaGFybWxlc3MgcGxhY2Vo
+b2xkZXIgcmVwcmVzZW50aW5nIGFuIEhUTUwgc211Z2dsaW5nIGF0dGFjaG1lbnQuIE5vIHNjcmlw
+dCwgbm8gcGF5bG9hZC48L3A+PC9ib2R5PjwvaHRtbD4K
+
+--b2_ph02--

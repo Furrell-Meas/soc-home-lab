@@ -1,0 +1,30 @@
+// INV-01 - SSH brute force followed by success. Table INV01 = INV-01-alerts.jsonl ingested into the ADX free cluster.
+// Check the user field first: INV01 | take 5  (dstuser for "Failed password for X", srcuser for invalid users)
+
+// A. Failures per source and user, with first/last time
+INV01
+| where tostring(rule.id) in ("5760", "5710", "100010")
+| summarize Failures = count(), FirstFail = min(todatetime(timestamp)), LastFail = max(todatetime(timestamp))
+    by SrcIp = tostring(data.srcip), User = tostring(data.dstuser)
+| order by Failures desc
+
+// B. Correlation: >=5 failures then a success from the same source+user within 10 minutes
+let window = 10m;
+let failures = INV01
+    | where tostring(rule.id) in ("5760", "100010")
+    | summarize Failures = count(), FirstFail = min(todatetime(timestamp)), LastFail = max(todatetime(timestamp))
+        by SrcIp = tostring(data.srcip), User = tostring(data.dstuser);
+let successes = INV01
+    | where tostring(rule.id) in ("5715", "100003", "100011")
+    | project SuccessTime = todatetime(timestamp), SrcIp = tostring(data.srcip), User = tostring(data.dstuser);
+failures
+| where Failures >= 5
+| join kind=inner successes on SrcIp, User
+| where SuccessTime between (LastFail .. (LastFail + window))
+| project SrcIp, User, Failures, FirstFail, LastFail, SuccessTime, TimeToCompromise = SuccessTime - FirstFail
+
+// C. Attempt rate per minute (supports threshold tuning in DET-005.md)
+INV01
+| where tostring(rule.id) == "5760"
+| summarize AttemptsPerMinute = count() by bin(todatetime(timestamp), 1m)
+| render columnchart

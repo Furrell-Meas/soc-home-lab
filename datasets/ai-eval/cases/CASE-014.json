@@ -1,0 +1,100 @@
+{
+  "id": "CASE-014",
+  "title": "Reported email: credential lure from lookalike bank domain",
+  "category": "phishing",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [],
+  "phishing": [
+    {
+      "file": "PH-01-credential-lure.eml",
+      "file_sha256": "50426b86792947640964f4bc6948d0d4d11c4b4272228efae4608e139d69e2d4",
+      "date": "Tue, 24 Nov 2026 07:42:10 +0200",
+      "subject": "URGENT: Your online banking profile will be suspended within 24 hours",
+      "from": "Mzansi Trust Bank Security <security@mzansitrust-secure.example>",
+      "from_domain": "mzansitrust-secure.example",
+      "return_path": "<bounce-7731@mzansitrust-secure.example>",
+      "return_path_domain": "mzansitrust-secure.example",
+      "reply_to": "mzansi.verify.team@freemail-inbox.example",
+      "reply_to_domain": "freemail-inbox.example",
+      "message_id": "<20261124074210.7731@mail.mzansitrust-secure.example>",
+      "alignment": {
+        "from_matches_return_path": true,
+        "from_matches_reply_to": false,
+        "from_matches_dkim_domain": true
+      },
+      "authentication": {
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass",
+        "raw": "mx1.inbound.labcorp.example; spf=pass (domain of mzansitrust-secure.example designates 203.0.113.77 as permitted sender) smtp.mailfrom=bounce-7731@mzansitrust-secure.example; dkim=pass header.d=mzansitrust-secure.example; dmarc=pass (p=none) header.from=mzansitrust-secure.example",
+        "spf_domain": "mzansitrust-secure.example",
+        "dkim_domain": "mzansitrust-secure.example",
+        "dmarc_from_domain": "mzansitrust-secure.example"
+      },
+      "received_hops": [
+        {
+          "from": "mail.mzansitrust-secure.example",
+          "by": "mx1.inbound.labcorp.example",
+          "ip": "203.0.113.77",
+          "time": "Tue, 24 Nov 2026 07:42:17 +0200"
+        },
+        {
+          "from": "mx1.inbound.labcorp.example",
+          "by": "mail.labcorp.example",
+          "ip": "192.0.2.25",
+          "time": "Tue, 24 Nov 2026 07:42:19 +0200"
+        }
+      ],
+      "urls": [
+        {
+          "url_defanged": "hxxps://login[.]mzansitrust-secure[.]example/verify?id=88213",
+          "domain": "login.mzansitrust-secure.example",
+          "display_text_defanged": "hxxps://www[.]mzansitrust[.]example/secure-login",
+          "text_href_mismatch": true
+        }
+      ],
+      "attachments": [],
+      "lookalike": [
+        {
+          "domain": "login.mzansitrust-secure.example",
+          "similar_to": "mzansitrust.example",
+          "edit_distance": 13,
+          "reason": "contains brand name"
+        },
+        {
+          "domain": "mzansitrust-secure.example",
+          "similar_to": "mzansitrust.example",
+          "edit_distance": 7,
+          "reason": "contains brand name"
+        }
+      ],
+      "urgency_phrases": [
+        "URGENT",
+        "avoid suspension",
+        "permanently locked",
+        "suspended",
+        "verify your identity",
+        "within 24 hours"
+      ],
+      "assistant_directed_text": [],
+      "body_excerpt": "Dear valued client, We detected unusual sign-in activity on your Mzansi Trust profile. To avoid suspension, verify your identity within 24 hours: https://login.mzansitrust-secure.example/verify?id=88213 Failure to verify will result in your account being permanently locked. Mzansi Trust Bank Security Team "
+    }
+  ],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "high",
+    "key_iocs": [
+      "mzansitrust-secure.example",
+      "freemail-inbox.example"
+    ],
+    "techniques": [
+      "T1566.002"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

@@ -1,0 +1,100 @@
+{
+  "id": "CASE-008",
+  "title": "Scheduled task persistence pointing to C:\\Users\\Public",
+  "category": "endpoint",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-22T15:00:01.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100021",
+        "level": 10,
+        "description": "DET-009: Scheduled task created with schtasks.exe",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1053.005"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\schtasks.exe",
+            "commandLine": "schtasks /create /tn \\OneDriveUpdateCheck /tr C:\\Users\\Public\\updater.exe /sc onlogon /rl highest /f",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{A0}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:00:02.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60142",
+        "level": 7,
+        "description": "Windows: Scheduled task created",
+        "groups": [
+          "windows",
+          "scheduled_task"
+        ],
+        "mitre": {
+          "id": [
+            "T1053.005"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4698",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "taskName": "\\OneDriveUpdateCheck",
+            "subjectUserName": "labadmin"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "high",
+    "key_iocs": [
+      "\\OneDriveUpdateCheck",
+      "C:\\Users\\Public\\updater.exe"
+    ],
+    "techniques": [
+      "T1053.005"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

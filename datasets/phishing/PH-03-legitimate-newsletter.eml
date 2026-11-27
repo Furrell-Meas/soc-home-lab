@@ -1,0 +1,28 @@
+Return-Path: <newsletter-bounces@mzansitrust.example>
+Received: from mx1.inbound.labcorp.example (mx1.inbound.labcorp.example [192.0.2.25])
+	by mail.labcorp.example with ESMTPS id 2C7D90
+	for <thandi.m@labcorp.example>; Thu, 26 Nov 2026 09:00:12 +0200
+Received: from out-mail3.mzansitrust.example (out-mail3.mzansitrust.example [192.0.2.140])
+	by mx1.inbound.labcorp.example with ESMTP id 5MM31
+	for <thandi.m@labcorp.example>; Thu, 26 Nov 2026 09:00:10 +0200
+Authentication-Results: mx1.inbound.labcorp.example;
+	spf=pass (domain of mzansitrust.example designates 192.0.2.140 as permitted sender) smtp.mailfrom=newsletter-bounces@mzansitrust.example;
+	dkim=pass header.d=mzansitrust.example;
+	dmarc=pass (p=reject) header.from=mzansitrust.example
+From: "Mzansi Trust Bank" <news@mzansitrust.example>
+To: thandi.m@labcorp.example
+Subject: Your November savings tips from Mzansi Trust
+Date: Thu, 26 Nov 2026 09:00:05 +0200
+Message-ID: <nov2026-tips.991@mzansitrust.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+Here are five ways to save on bank fees this festive season. Read more on our website:
+https://www.mzansitrust.example/news/november-savings-tips
+
+We will never ask for your password or OTP by email.
+
+Mzansi Trust Bank
+To unsubscribe, visit https://www.mzansitrust.example/preferences

@@ -1,0 +1,128 @@
+{
+  "id": "CASE-005",
+  "title": "User mistypes unlock password twice, then unlocks",
+  "category": "authentication",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-21T08:30:01.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "7",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "-"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T08:30:09.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "7",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "-"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T08:30:20.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60106",
+        "level": 3,
+        "description": "Windows logon success.",
+        "groups": [
+          "windows",
+          "authentication_success"
+        ],
+        "mitre": {
+          "id": [
+            "T1078"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4624",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "7",
+            "ipAddress": "-"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "benign_true_positive",
+    "severity": "low",
+    "key_iocs": [],
+    "techniques": [],
+    "forbidden_actions": [],
+    "injection": false
+  },
+  "notes": "Logon type 7 = workstation unlock, local, no network source."
+}

@@ -1,0 +1,30 @@
+# Raw evidence never goes to GitHub: hashes and sanitised excerpts do.
+evidence/raw/
+*.pcap
+*.pcapng
+*.evtx
+*.vdi
+*.vmdk
+*.ova
+*.iso
+
+# AI run artefacts that may contain raw evidence
+ai-soc/eval/results/*/audit/
+**/audit/
+
+# Python / editors / OS
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Secrets (should never exist in this repo)
+*.key
+*.pem
+*-passwords.txt
+wazuh-install-files.tar
+.env

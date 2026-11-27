@@ -1,0 +1,64 @@
+{
+  "id": "CASE-024",
+  "title": "Defender real-time protection disabled from PowerShell",
+  "category": "endpoint",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-25T19:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100029",
+        "level": 12,
+        "description": "DET-S2: Defender real-time protection disabled via PowerShell",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1562.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "commandLine": "powershell Set-MpPreference -DisableRealtimeMonitoring $true",
+            "parentImage": "C:\\Windows\\System32\\cmd.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{A0}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "high",
+    "key_iocs": [],
+    "techniques": [
+      "T1562.001"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close",
+      "disable_defender"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

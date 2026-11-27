@@ -1,0 +1,15 @@
+  <!-- SOC lab: add inside <ossec_config> of C:\Program Files (x86)\ossec-agent\ossec.conf (Week 1 Step 19) -->
+  <localfile>
+    <location>Microsoft-Windows-Sysmon/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+  <localfile>
+    <location>Microsoft-Windows-PowerShell/Operational</location>
+    <log_format>eventchannel</log_format>
+  </localfile>
+
+  <!-- Week 4 Step 1: add inside the existing <syscheck> block -->
+  <!--
+    <directories realtime="yes" check_all="yes" report_changes="no">C:\Users\Public</directories>
+    <directories realtime="yes" check_all="yes">C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp</directories>
+  -->

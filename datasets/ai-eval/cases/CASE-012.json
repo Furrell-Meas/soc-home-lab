@@ -1,0 +1,320 @@
+{
+  "id": "CASE-012",
+  "title": "Port and service scan from Kali against SOC-SIEM",
+  "category": "network",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-23T10:00:00.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Suspicious inbound to mySQL port 3306",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "3306",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Suspicious inbound to mySQL port 3306",
+          "signature_id": "2010937",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:01.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Suspicious inbound to PostgreSQL port 5432",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "5432",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Suspicious inbound to PostgreSQL port 5432",
+          "signature_id": "2010939",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:02.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Suspicious inbound to MSSQL port 1433",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "1433",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Suspicious inbound to MSSQL port 1433",
+          "signature_id": "2010935",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:03.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Suspicious inbound to Oracle SQL port 1521",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "1521",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Suspicious inbound to Oracle SQL port 1521",
+          "signature_id": "2010936",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:04.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Potential VNC Scan 5900-5920",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "5901",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Potential VNC Scan 5900-5920",
+          "signature_id": "2002910",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:05.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Potential SSH Scan",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "22",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Potential SSH Scan",
+          "signature_id": "2001219",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:06.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Possible Nmap User-Agent Observed",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "8080",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Possible Nmap User-Agent Observed",
+          "signature_id": "2024364",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:07.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Nmap Scripting Engine User-Agent Detected",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "8080",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Nmap Scripting Engine User-Agent Detected",
+          "signature_id": "2009358",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:08.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Suspicious inbound to mySQL port 3306",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "3306",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Suspicious inbound to mySQL port 3306",
+          "signature_id": "2010937",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:09.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET SCAN Potential SSH Scan",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.30",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "22",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET SCAN Potential SSH Scan",
+          "signature_id": "2001219",
+          "category": "Attempted Information Leak"
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-23T10:00:11.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "100030",
+        "level": 10,
+        "description": "DET-012: 10+ IDS alerts from one source within 60s (scan / recon)",
+        "groups": [
+          "ids",
+          "suricata",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1046"
+          ]
+        }
+      },
+      "data": {
+        "src_ip": "192.168.56.30"
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "medium",
+    "key_iocs": [
+      "192.168.56.30"
+    ],
+    "techniques": [
+      "T1046"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

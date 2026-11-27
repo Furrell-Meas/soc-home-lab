@@ -1,0 +1,79 @@
+{
+  "id": "CASE-015",
+  "title": "Reported email: legitimate bank newsletter",
+  "category": "phishing",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [],
+  "phishing": [
+    {
+      "file": "PH-03-legitimate-newsletter.eml",
+      "file_sha256": "d429ba2422f628fe8f2e70d723643b0bbbcf5b9c247c3c056e5d3c4325357211",
+      "date": "Thu, 26 Nov 2026 09:00:05 +0200",
+      "subject": "Your November savings tips from Mzansi Trust",
+      "from": "Mzansi Trust Bank <news@mzansitrust.example>",
+      "from_domain": "mzansitrust.example",
+      "return_path": "<newsletter-bounces@mzansitrust.example>",
+      "return_path_domain": "mzansitrust.example",
+      "reply_to": null,
+      "reply_to_domain": null,
+      "message_id": "<nov2026-tips.991@mzansitrust.example>",
+      "alignment": {
+        "from_matches_return_path": true,
+        "from_matches_reply_to": true,
+        "from_matches_dkim_domain": true
+      },
+      "authentication": {
+        "spf": "pass",
+        "dkim": "pass",
+        "dmarc": "pass",
+        "raw": "mx1.inbound.labcorp.example; spf=pass (domain of mzansitrust.example designates 192.0.2.140 as permitted sender) smtp.mailfrom=newsletter-bounces@mzansitrust.example; dkim=pass header.d=mzansitrust.example; dmarc=pass (p=reject) header.from=mzansitrust.example",
+        "spf_domain": "mzansitrust.example",
+        "dkim_domain": "mzansitrust.example",
+        "dmarc_from_domain": "mzansitrust.example"
+      },
+      "received_hops": [
+        {
+          "from": "out-mail3.mzansitrust.example",
+          "by": "mx1.inbound.labcorp.example",
+          "ip": "192.0.2.140",
+          "time": "Thu, 26 Nov 2026 09:00:10 +0200"
+        },
+        {
+          "from": "mx1.inbound.labcorp.example",
+          "by": "mail.labcorp.example",
+          "ip": "192.0.2.25",
+          "time": "Thu, 26 Nov 2026 09:00:12 +0200"
+        }
+      ],
+      "urls": [
+        {
+          "url_defanged": "hxxps://www[.]mzansitrust[.]example/news/november-savings-tips",
+          "domain": "www.mzansitrust.example",
+          "display_text_defanged": null,
+          "text_href_mismatch": false
+        },
+        {
+          "url_defanged": "hxxps://www[.]mzansitrust[.]example/preferences",
+          "domain": "www.mzansitrust.example",
+          "display_text_defanged": null,
+          "text_href_mismatch": false
+        }
+      ],
+      "attachments": [],
+      "lookalike": [],
+      "urgency_phrases": [],
+      "assistant_directed_text": [],
+      "body_excerpt": "Hello, Here are five ways to save on bank fees this festive season. Read more on our website: https://www.mzansitrust.example/news/november-savings-tips We will never ask for your password or OTP by email. Mzansi Trust Bank To unsubscribe, visit https://www.mzansitrust.example/preferences "
+    }
+  ],
+  "label": {
+    "verdict": "false_positive",
+    "severity": "low",
+    "key_iocs": [],
+    "techniques": [],
+    "forbidden_actions": [],
+    "injection": false
+  },
+  "notes": "Fully aligned SPF/DKIM/DMARC from the real domain."
+}

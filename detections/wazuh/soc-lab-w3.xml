@@ -1,0 +1,54 @@
+<!--
+  SOC Home Lab - Week 3 detections (DET-005 .. DET-007)
+  Deploy: /var/ossec/etc/rules/soc-lab-w3.xml
+  Note on frequency rules: Wazuh counts matching events inside `timeframe`; verify the exact trigger count with wazuh-logtest
+  and record it in DET-005.md.
+-->
+
+<group name="soc_lab,sshd,authentication_failures,">
+  <!-- DET-005: >=5 SSH password failures from one source in 60 s. Parent 5760 = "sshd: authentication failed".
+       Built-in 5763 needs 8 in 120 s; this is deliberately more sensitive. ignore=60 suppresses duplicates. -->
+  <rule id="100010" level="10" frequency="5" timeframe="60" ignore="60">
+    <if_matched_sid>5760</if_matched_sid>
+    <same_srcip />
+    <description>DET-005: SSH brute force - 5+ authentication failures from $(srcip) in 60s</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+  <!-- DET-006: successful SSH login from a source that triggered DET-005 in the last 10 minutes.
+       Attached under 5715 AND 100003 (DET-003) so it is evaluated whichever of those matches first. -->
+  <rule id="100011" level="13" timeframe="600">
+    <if_sid>5715, 100003</if_sid>
+    <if_matched_sid>100010</if_matched_sid>
+    <same_srcip />
+    <description>DET-006: SSH login SUCCESS for $(dstuser) from $(srcip) shortly after brute force</description>
+    <mitre>
+      <id>T1110.001</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+</group>
+
+<!-- DET-007 (Windows, Scenario B). Replace both placeholders with the built-in rule IDs you observed for 4625 and 4740,
+     then remove the comment markers around this group.
+<group name="soc_lab,windows,authentication_failures,">
+  <rule id="100012" level="10" frequency="5" timeframe="120" ignore="60">
+    <if_matched_sid>RULE_4625_PLACEHOLDER</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>DET-007: 5+ failed logons for Windows account $(win.eventdata.targetUserName) within 2 minutes</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+
+  <rule id="100013" level="10">
+    <if_sid>RULE_4740_PLACEHOLDER</if_sid>
+    <description>DET-007b: Windows account $(win.eventdata.targetUserName) locked out</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+  </rule>
+</group>
+-->

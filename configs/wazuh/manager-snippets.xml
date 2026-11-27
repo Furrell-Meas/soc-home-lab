@@ -1,0 +1,21 @@
+<!-- SOC lab manager ossec.conf snippets (/var/ossec/etc/ossec.conf). Back up before editing; validate with wazuh-analysisd -t -->
+
+<!-- Week 5: read Suricata EVE JSON -->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/suricata/eve.json</location>
+</localfile>
+
+<!-- Week 6: inside <ruleset> -->
+<!-- <list>etc/lists/soc-lab-malicious-ips</list> -->
+
+<!-- Week 6: inside <global> - never let Active Response block the admin workstation -->
+<!-- <white_list>192.168.56.1</white_list> -->
+
+<!-- Week 6: Active Response - time-limited firewall drop for deterministic brute-force rules only -->
+<active-response>
+  <command>firewall-drop</command>
+  <location>local</location>
+  <rules_id>100010,100014</rules_id>
+  <timeout>180</timeout>
+</active-response>

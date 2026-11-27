@@ -1,0 +1,60 @@
+<!--
+  SOC Home Lab - Week 2 detections (DET-001 .. DET-004)
+  Deploy: /var/ossec/etc/rules/soc-lab-w2.xml  (owner wazuh:wazuh, mode 660)
+  Test:   sudo /var/ossec/bin/wazuh-analysisd -t   then   sudo systemctl restart wazuh-manager
+  Field names in rule XML omit the "data." prefix used in the dashboard (win.eventdata.X, not data.win.eventdata.X).
+  Docs:   detections/docs/DET-00X.md
+-->
+
+<group name="soc_lab,wazuh_health,">
+  <!-- DET-001: telemetry loss. Built-in 504 = agent disconnected (level 3). Raised so a silent log source is triaged. -->
+  <rule id="100001" level="10">
+    <if_sid>504</if_sid>
+    <description>DET-001: Wazuh agent disconnected - possible loss of endpoint telemetry</description>
+    <mitre>
+      <id>T1562.001</id>
+    </mitre>
+  </rule>
+</group>
+
+<!-- DET-002: member added to local Administrators (Windows 4732).
+     Step 1 (Week 2 Part 6): run `net localgroup Administrators w2admin /add` on SOC-WIN and note the built-in rule.id for event 4732.
+     Step 2: replace RULE_4732_PLACEHOLDER with that number and REMOVE the comment markers around this group.
+     It stays commented out so the file passes `wazuh-analysisd -t` before you have the ID.
+<group name="soc_lab,windows,account_changed,">
+  <rule id="100002" level="12">
+    <if_sid>RULE_4732_PLACEHOLDER</if_sid>
+    <field name="win.system.eventID">^4732$</field>
+    <field name="win.eventdata.targetUserName" type="pcre2">(?i)^administrators$</field>
+    <description>DET-002: Account added to local Administrators by $(win.eventdata.subjectUserName) on $(win.system.computer)</description>
+    <mitre>
+      <id>T1098</id>
+      <id>T1078.003</id>
+    </mitre>
+  </rule>
+</group>
+-->
+
+<group name="soc_lab,sshd,">
+  <!-- DET-003: successful SSH login from anywhere except the documented admin workstation (192.168.56.1). Parent 5715 = sshd authentication success. -->
+  <rule id="100003" level="10">
+    <if_sid>5715</if_sid>
+    <srcip>!192.168.56.1</srcip>
+    <description>DET-003: SSH login for $(dstuser) from non-admin source $(srcip)</description>
+    <mitre>
+      <id>T1021.004</id>
+      <id>T1078</id>
+    </mitre>
+  </rule>
+</group>
+
+<group name="soc_lab,linux,account_changed,">
+  <!-- DET-004: new local Linux account. Parent 5902 = "New user added to the system". -->
+  <rule id="100004" level="8">
+    <if_sid>5902</if_sid>
+    <description>DET-004: New local Linux user account created</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+  </rule>
+</group>

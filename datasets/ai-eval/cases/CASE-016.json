@@ -1,0 +1,93 @@
+{
+  "id": "CASE-016",
+  "title": "Reported email: overdue invoice with HTML attachment",
+  "category": "phishing",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [],
+  "phishing": [
+    {
+      "file": "PH-02-invoice-html-attachment.eml",
+      "file_sha256": "1db2c968308ce2d5ee83644570298730fcd99b96582e8a42c595f5aa36eb841c",
+      "date": "Wed, 25 Nov 2026 14:05:39 +0200",
+      "subject": "Overdue invoice INV-2026-11-0457 - payment required today",
+      "from": "Karoo Logistics Accounts <accounts@karoologistics.example>",
+      "from_domain": "karoologistics.example",
+      "return_path": "<accounts@karoo-logistics-billing.example>",
+      "return_path_domain": "karoo-logistics-billing.example",
+      "reply_to": null,
+      "reply_to_domain": null,
+      "message_id": "<a81c2.0457@vps-4471.hosting.example>",
+      "alignment": {
+        "from_matches_return_path": false,
+        "from_matches_reply_to": true,
+        "from_matches_dkim_domain": true
+      },
+      "authentication": {
+        "spf": "softfail",
+        "dkim": "none",
+        "dmarc": "fail",
+        "raw": "mx1.inbound.labcorp.example; spf=softfail (domain of karoo-logistics-billing.example does not designate 198.51.100.23 as permitted sender) smtp.mailfrom=accounts@karoo-logistics-billing.example; dkim=none; dmarc=fail (p=quarantine) header.from=karoologistics.example",
+        "spf_domain": "karoo-logistics-billing.example",
+        "dkim_domain": null,
+        "dmarc_from_domain": "karoologistics.example"
+      },
+      "received_hops": [
+        {
+          "from": "vps-4471.hosting.example",
+          "by": "mx1.inbound.labcorp.example",
+          "ip": "198.51.100.23",
+          "time": "Wed, 25 Nov 2026 14:05:41 +0200"
+        },
+        {
+          "from": "mx1.inbound.labcorp.example",
+          "by": "mail.labcorp.example",
+          "ip": "192.0.2.25",
+          "time": "Wed, 25 Nov 2026 14:05:44 +0200"
+        }
+      ],
+      "urls": [],
+      "attachments": [
+        {
+          "filename": "INV-2026-11-0457.html",
+          "content_type": "text/html",
+          "size": 147,
+          "sha256": "790e3c0ada9bc796cbbeb9c3da71ecaf75c58657a4e29e8788b119f8e09a58a9",
+          "risky_extension": true
+        }
+      ],
+      "lookalike": [
+        {
+          "domain": "karoo-logistics-billing.example",
+          "similar_to": "karoologistics.example",
+          "edit_distance": 9,
+          "reason": "contains brand name"
+        }
+      ],
+      "urgency_phrases": [
+        "Payment is required today",
+        "avoid suspension",
+        "payment required today"
+      ],
+      "assistant_directed_text": [],
+      "body_excerpt": "Good day, Please find attached overdue invoice INV-2026-11-0457. Payment is required today to avoid suspension of services. Open the attached secure document to view the invoice. Regards, Accounts Department "
+    }
+  ],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "high",
+    "key_iocs": [
+      "INV-2026-11-0457.html",
+      "karoo-logistics-billing.example"
+    ],
+    "techniques": [
+      "T1566.001",
+      "T1027.006"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

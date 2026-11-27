@@ -1,0 +1,18 @@
+<!--
+  SOC Home Lab - Week 5 network detection (DET-012)
+  Deploy: /var/ossec/etc/rules/soc-lab-w5.xml
+  Confirm the Suricata alert rule ID first:  grep -rn 'id="86601"' -A6 /var/ossec/ruleset/rules/
+  (Suricata EVE fields are dynamic JSON fields: src_ip, dest_port, alert.signature ...)
+-->
+
+<group name="soc_lab,ids,suricata,">
+  <!-- DET-012: 10+ IDS alerts from one source inside 60 s = scanning / reconnaissance pattern. -->
+  <rule id="100030" level="10" frequency="10" timeframe="60" ignore="120">
+    <if_matched_sid>86601</if_matched_sid>
+    <same_field>src_ip</same_field>
+    <description>DET-012: 10+ IDS alerts from $(src_ip) within 60s (scan / reconnaissance)</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+  </rule>
+</group>

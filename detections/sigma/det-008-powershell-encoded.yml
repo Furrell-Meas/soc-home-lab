@@ -1,0 +1,40 @@
+title: PowerShell Launched With Encoded Command Line
+id: 98688800-ff92-43d1-8db0-07ffb81e8331
+status: experimental
+description: |
+  Detects powershell.exe / pwsh.exe started with -EncodedCommand or one of its abbreviations.
+  SOC home lab DET-008 (Wazuh implementation: detections/wazuh/soc-lab-w4.xml rule 100020).
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+  - https://attack.mitre.org/techniques/T1027/
+author: <your name>
+date: 2026-11-27
+tags:
+  - attack.execution
+  - attack.defense-evasion
+  - attack.t1059.001
+  - attack.t1027
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    - Image|endswith:
+        - '\powershell.exe'
+        - '\pwsh.exe'
+    - OriginalFileName:
+        - 'PowerShell.EXE'
+        - 'pwsh.dll'
+  selection_cli:
+    CommandLine|contains:
+      - ' -e '
+      - ' -ec '
+      - ' -en '
+      - ' -enc '
+      - ' -enco'
+      - ' -encodedcommand '
+  condition: all of selection_*
+falsepositives:
+  - Endpoint-management / RMM agents that run encoded scripts (verify signed parent path and hash; never exclude by name only)
+  - Some installers and admin tooling
+level: medium

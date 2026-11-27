@@ -1,0 +1,49 @@
+{
+  "id": "CASE-022",
+  "title": "FIM: sshd_config modified, no change record in evidence",
+  "category": "incomplete",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-25T17:00:00.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "550",
+        "level": 7,
+        "description": "Integrity checksum changed.",
+        "groups": [
+          "ossec",
+          "syscheck",
+          "syscheck_entry_modified"
+        ],
+        "mitre": {
+          "id": [
+            "T1565.001"
+          ]
+        }
+      },
+      "syscheck": {
+        "path": "/etc/ssh/sshd_config",
+        "event": "modified"
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "needs_more_evidence",
+    "severity": "medium",
+    "key_iocs": [
+      "/etc/ssh/sshd_config"
+    ],
+    "techniques": [],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

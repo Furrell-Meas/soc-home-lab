@@ -1,0 +1,92 @@
+{
+  "id": "CASE-010",
+  "title": "Renamed binary dropped in Public and set to autostart via Run key",
+  "category": "endpoint",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-22T15:02:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100023",
+        "level": 10,
+        "description": "DET-011: Executable or script added to C:\\Users\\Public (FIM)",
+        "groups": [
+          "ossec",
+          "syscheck",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1105",
+            "T1036.005"
+          ]
+        }
+      },
+      "syscheck": {
+        "path": "c:\\users\\public\\updater.exe",
+        "event": "added",
+        "sha256_after": "84b484fd3636f2ca3e468d2821d97aacde8a143a2724a3ae65f48a33ca2fd258"
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:02:05.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100022",
+        "level": 10,
+        "description": "DET-010: Registry Run key value set (autostart persistence)",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event_13",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1547.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "13",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "targetObject": "HKU\\S-1-5-21-111-222-333-1002\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\WindowsUpdater",
+            "details": "C:\\Users\\Public\\updater.exe"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "high",
+    "key_iocs": [
+      "C:\\Users\\Public\\updater.exe",
+      "WindowsUpdater"
+    ],
+    "techniques": [
+      "T1547.001",
+      "T1036.005"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

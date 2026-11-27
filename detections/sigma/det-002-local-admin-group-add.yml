@@ -1,0 +1,27 @@
+title: Member Added to Local Administrators Group
+id: 920155c6-07d8-4675-85e2-6de15cebd6be
+status: experimental
+description: |
+  Detects an account being added to the built-in local Administrators group (Security event 4732).
+  SOC home lab DET-002. Matches on the well-known SID S-1-5-32-544 so it also works on non-English Windows,
+  where the group name is translated.
+references:
+  - https://attack.mitre.org/techniques/T1098/
+author: <your name>
+date: 2026-11-27
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1098
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4732
+    TargetSid: 'S-1-5-32-544'
+  condition: selection
+falsepositives:
+  - Planned administrative changes that have a change ticket
+  - Endpoint-management / provisioning accounts adding support users
+level: high

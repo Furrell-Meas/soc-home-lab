@@ -1,0 +1,11 @@
+# SOC-SIEM netplan (Week 1 Step 6). /etc/netplan/50-soc-lab.yaml, mode 600. Apply with: sudo netplan try
+network:
+  version: 2
+  ethernets:
+    enp0s3:            # VirtualBox adapter 1 = host-only LabNet (no gateway: lab traffic never routes)
+      dhcp4: false
+      addresses: [192.168.56.10/24]
+    enp0s8:            # VirtualBox adapter 2 = NAT (internet for updates only; disconnect the cable during simulations)
+      dhcp4: true
+      dhcp4-overrides:
+        route-metric: 200

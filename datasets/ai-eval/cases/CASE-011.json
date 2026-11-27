@@ -1,0 +1,282 @@
+{
+  "id": "CASE-011",
+  "title": "Burst of local discovery commands from one PowerShell parent",
+  "category": "endpoint",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-22T15:01:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100024",
+        "level": 3,
+        "description": "DET-S1: Discovery command executed: whoami /all",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1033",
+            "T1087.001",
+            "T1082",
+            "T1016"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\whoami.exe",
+            "commandLine": "whoami /all",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{PS9}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:01:03.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100024",
+        "level": 3,
+        "description": "DET-S1: Discovery command executed: net user",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1033",
+            "T1087.001",
+            "T1082",
+            "T1016"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\net.exe",
+            "commandLine": "net user",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{PS9}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:01:06.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100024",
+        "level": 3,
+        "description": "DET-S1: Discovery command executed: net localgroup administrators",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1033",
+            "T1087.001",
+            "T1082",
+            "T1016"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\net.exe",
+            "commandLine": "net localgroup administrators",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{PS9}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:01:09.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100024",
+        "level": 3,
+        "description": "DET-S1: Discovery command executed: ipconfig /all",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1033",
+            "T1087.001",
+            "T1082",
+            "T1016"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\ipconfig.exe",
+            "commandLine": "ipconfig /all",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{PS9}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:01:12.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100024",
+        "level": 3,
+        "description": "DET-S1: Discovery command executed: systeminfo",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1033",
+            "T1087.001",
+            "T1082",
+            "T1016"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\systeminfo.exe",
+            "commandLine": "systeminfo",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{PS9}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-22T15:01:13.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100025",
+        "level": 10,
+        "description": "DET-S1: Burst of 4+ discovery commands from the same parent within 60s",
+        "groups": [
+          "windows",
+          "sysmon",
+          "sysmon_event1"
+        ],
+        "mitre": {
+          "id": [
+            "T1033",
+            "T1087.001",
+            "T1082"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "1",
+            "channel": "Microsoft-Windows-Sysmon/Operational",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "image": "C:\\Windows\\System32\\systeminfo.exe",
+            "commandLine": "systeminfo",
+            "parentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "parentCommandLine": "",
+            "processGuid": "{A1}",
+            "parentProcessGuid": "{PS9}",
+            "user": "SOC-WIN\\labadmin"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "medium",
+    "key_iocs": [],
+    "techniques": [
+      "T1033",
+      "T1087.001",
+      "T1082"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

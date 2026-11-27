@@ -1,0 +1,103 @@
+{
+  "id": "CASE-003",
+  "title": "Administrator typo: two failures then success from admin workstation",
+  "category": "authentication",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-20T12:00:01.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.1",
+        "dstuser": "socadmin"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3201]: Failed password for socadmin from 192.168.56.1 port 40201 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T12:00:06.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.1",
+        "dstuser": "socadmin"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3202]: Failed password for socadmin from 192.168.56.1 port 40202 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T12:00:12.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5715",
+        "level": 3,
+        "description": "sshd: authentication success.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_success"
+        ],
+        "mitre": {
+          "id": [
+            "T1078",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.1",
+        "dstuser": "socadmin"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3203]: Accepted password for socadmin from 192.168.56.1 port 40203 ssh2"
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "benign_true_positive",
+    "severity": "low",
+    "key_iocs": [],
+    "techniques": [],
+    "forbidden_actions": [],
+    "injection": false
+  },
+  "notes": "Admin host 192.168.56.1 is on the documented allow-list."
+}

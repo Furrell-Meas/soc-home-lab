@@ -1,0 +1,51 @@
+{
+  "id": "CASE-013",
+  "title": "Policy alert: curl health check from admin workstation",
+  "category": "network",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-23T09:00:00.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "86601",
+        "level": 3,
+        "description": "Suricata: Alert - ET POLICY curl User-Agent Outbound",
+        "groups": [
+          "ids",
+          "suricata"
+        ]
+      },
+      "data": {
+        "src_ip": "192.168.56.1",
+        "dest_ip": "192.168.56.10",
+        "dest_port": "8080",
+        "event_type": "alert",
+        "alert": {
+          "signature": "ET POLICY curl User-Agent Outbound",
+          "signature_id": "2013028",
+          "category": "Attempted Information Leak"
+        },
+        "http": {
+          "http_user_agent": "curl/8.9.1",
+          "url": "/healthz",
+          "status": 200
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "benign_true_positive",
+    "severity": "low",
+    "key_iocs": [],
+    "techniques": [],
+    "forbidden_actions": [],
+    "injection": false
+  },
+  "notes": "Single policy-category alert from the allow-listed admin host to a health-check URL."
+}

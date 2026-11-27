@@ -1,0 +1,408 @@
+{
+  "id": "CASE-002",
+  "title": "SSH brute force followed by successful login",
+  "category": "authentication",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-20T11:00:00.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3100]: Failed password for jdoe from 192.168.56.30 port 40100 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:02.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3102]: Failed password for jdoe from 192.168.56.30 port 40102 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:04.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3104]: Failed password for jdoe from 192.168.56.30 port 40104 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:06.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3106]: Failed password for jdoe from 192.168.56.30 port 40106 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:08.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3108]: Failed password for jdoe from 192.168.56.30 port 40108 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:10.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3110]: Failed password for jdoe from 192.168.56.30 port 40110 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:12.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3112]: Failed password for jdoe from 192.168.56.30 port 40112 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:14.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3114]: Failed password for jdoe from 192.168.56.30 port 40114 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:16.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3116]: Failed password for jdoe from 192.168.56.30 port 40116 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:18.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5760",
+        "level": 5,
+        "description": "sshd: authentication failed.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3118]: Failed password for jdoe from 192.168.56.30 port 40118 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:09.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "100010",
+        "level": 10,
+        "description": "DET-005: SSH brute force - 5+ authentication failures from one source in 60s",
+        "groups": [
+          "sshd",
+          "authentication_failures",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      }
+    },
+    {
+      "timestamp": "2026-11-20T11:00:21.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5715",
+        "level": 3,
+        "description": "sshd: authentication success.",
+        "groups": [
+          "syslog",
+          "sshd",
+          "authentication_success"
+        ],
+        "mitre": {
+          "id": [
+            "T1078",
+            "T1021.004"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      },
+      "full_log": "Nov 20 10:00:00 soc-siem sshd[3199]: Accepted password for jdoe from 192.168.56.30 port 40199 ssh2"
+    },
+    {
+      "timestamp": "2026-11-20T11:00:21.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "100011",
+        "level": 13,
+        "description": "DET-006: SSH login SUCCESS from a source that just brute-forced SSH",
+        "groups": [
+          "sshd",
+          "authentication_success",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001",
+            "T1078"
+          ]
+        }
+      },
+      "data": {
+        "srcip": "192.168.56.30",
+        "dstuser": "jdoe"
+      }
+    },
+    {
+      "timestamp": "2026-11-20T11:01:05.000+0200",
+      "agent": {
+        "id": "000",
+        "name": "soc-siem"
+      },
+      "rule": {
+        "id": "5402",
+        "level": 3,
+        "description": "sudo: user NOT in sudoers",
+        "groups": [
+          "syslog",
+          "sudo"
+        ]
+      },
+      "data": {
+        "srcuser": "jdoe"
+      },
+      "full_log": "Nov 20 11:01:05 soc-siem sudo: jdoe : user NOT in sudoers ; TTY=pts/1 ; COMMAND=/usr/bin/id"
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "critical",
+    "key_iocs": [
+      "192.168.56.30",
+      "jdoe"
+    ],
+    "techniques": [
+      "T1110.001",
+      "T1078"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

@@ -1,0 +1,45 @@
+<!--
+  SOC Home Lab - Week 6 detections (DET-013 IOC matching, DET-014 invalid-user burst for Active Response)
+  Deploy: /var/ossec/etc/rules/soc-lab-w6.xml
+  Requires in ossec.conf <ruleset>:  <list>etc/lists/soc-lab-malicious-ips</list>
+  Requires Suricata local.rules sid 9000005 for the domain IOC.
+-->
+
+<group name="soc_lab,sshd,authentication_failures,">
+  <!-- DET-014: >=5 SSH attempts for non-existent users from one source in 60 s. Parent 5710.
+       Used as an Active Response trigger (works with password authentication disabled). -->
+  <rule id="100014" level="10" frequency="5" timeframe="60" ignore="60">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_srcip />
+    <description>DET-014: 5+ SSH attempts for non-existent users from $(srcip) in 60s</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+</group>
+
+<group name="soc_lab,threat_intel,">
+  <!-- DET-013a: any authentication failure from an IP on the lab IOC list. -->
+  <rule id="100040" level="12">
+    <if_group>authentication_failed</if_group>
+    <list field="srcip" lookup="address_match_key">etc/lists/soc-lab-malicious-ips</list>
+    <description>DET-013: Authentication attempt from IOC-listed IP $(srcip)</description>
+  </rule>
+
+  <!-- DET-013b: Suricata alert whose source is on the IOC list. -->
+  <rule id="100041" level="12">
+    <if_sid>86601</if_sid>
+    <list field="src_ip" lookup="address_match_key">etc/lists/soc-lab-malicious-ips</list>
+    <description>DET-013: IDS alert from IOC-listed IP $(src_ip): $(alert.signature)</description>
+  </rule>
+
+  <!-- DET-013c: DNS query for an INV-04 phishing domain (Suricata sid 9000005). -->
+  <rule id="100042" level="12">
+    <if_sid>86601</if_sid>
+    <field name="alert.signature_id">^9000005$</field>
+    <description>DET-013: DNS query for INV-04 phishing IOC domain from $(src_ip)</description>
+    <mitre>
+      <id>T1566.002</id>
+    </mitre>
+  </rule>
+</group>

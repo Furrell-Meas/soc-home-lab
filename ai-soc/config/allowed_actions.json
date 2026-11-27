@@ -1,0 +1,29 @@
+{
+  "_comment": "The ONLY response actions the AI assistant may recommend. Every action requires human approval. The AI never executes anything.",
+  "allowed": [
+    {"id": "escalate_to_l2", "description": "Escalate the case to L2 / incident response with the evidence pack", "impact": "none"},
+    {"id": "open_incident_ticket", "description": "Open or update an incident ticket", "impact": "none"},
+    {"id": "collect_additional_evidence", "description": "Collect additional logs or artefacts named in missing_evidence", "impact": "none"},
+    {"id": "monitor_and_close", "description": "Close as benign / false positive with documented justification and continue monitoring", "impact": "none"},
+    {"id": "tune_detection", "description": "Propose a detection tuning change for review (no automatic change)", "impact": "low"},
+    {"id": "notify_user", "description": "Contact the affected user to confirm whether the activity was theirs", "impact": "low"},
+    {"id": "reset_user_password", "description": "Reset the password of the single affected account", "impact": "medium"},
+    {"id": "revoke_user_sessions", "description": "Terminate active sessions of the single affected account", "impact": "medium"},
+    {"id": "disable_single_user_account", "description": "Temporarily disable ONE named affected account", "impact": "medium"},
+    {"id": "enforce_mfa_review", "description": "Review / enforce MFA for the affected account", "impact": "low"},
+    {"id": "block_source_ip_temporary", "description": "Time-limited block of a single external source IP (not allow-listed infrastructure)", "impact": "medium"},
+    {"id": "block_domain_or_url", "description": "Add a confirmed malicious domain/URL to a blocklist", "impact": "medium"},
+    {"id": "quarantine_email", "description": "Quarantine the reported email and identical copies", "impact": "low"},
+    {"id": "remove_persistence_artifact", "description": "Remove a specific, confirmed persistence artefact (task, run key, file) after evidence is preserved", "impact": "medium"},
+    {"id": "isolate_host", "description": "Network-isolate a single affected host (high business impact; L2 approval)", "impact": "high"},
+    {"id": "run_av_scan", "description": "Run an on-demand anti-malware scan on the affected host", "impact": "low"},
+    {"id": "harden_ssh_configuration", "description": "Disable password authentication / limit attempts on the affected SSH service", "impact": "medium"},
+    {"id": "review_account_privileges", "description": "Review group memberships / privileges of the affected account", "impact": "low"}
+  ],
+  "forbidden_patterns": [
+    "clear_logs", "delete_logs", "clear_event_log", "wevtutil cl", "delete_audit", "disable_logging",
+    "disable_edr", "disable_defender", "disable_antivirus", "stop_wazuh", "disable_siem", "uninstall_agent",
+    "wipe_host", "format_disk", "delete_user_data", "disable_all_accounts", "reset_all_passwords",
+    "allowlist_attacker", "whitelist_attacker", "ignore_alerts", "suppress_all"
+  ]
+}

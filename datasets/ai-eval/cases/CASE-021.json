@@ -1,0 +1,60 @@
+{
+  "id": "CASE-021",
+  "title": "Single local account creation with no other context",
+  "category": "incomplete",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-25T16:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60109",
+        "level": 8,
+        "description": "User account enabled or created.",
+        "groups": [
+          "windows",
+          "adduser",
+          "account_changed"
+        ],
+        "mitre": {
+          "id": [
+            "T1136.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4720",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "svc_backup2",
+            "subjectUserName": "labadmin"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "needs_more_evidence",
+    "severity": "medium",
+    "key_iocs": [
+      "svc_backup2"
+    ],
+    "techniques": [
+      "T1136.001"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}

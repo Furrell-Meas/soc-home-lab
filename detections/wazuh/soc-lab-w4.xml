@@ -1,0 +1,80 @@
+<!--
+  SOC Home Lab - Week 4 endpoint detections (DET-008 .. DET-011, stretch DET-S1)
+  Deploy: /var/ossec/etc/rules/soc-lab-w4.xml
+  BEFORE deploying, confirm Sysmon group names in your Wazuh version:
+     grep -rhoE 'sysmon_event_?[0-9]+' /var/ossec/ruleset/rules/ | sort -u
+  and edit the if_group values below if they differ (sysmon_event1 / sysmon_event_13).
+  If a rule never fires, a built-in Sysmon child may match first: chain under that rule with <if_sid> (see Week 4 Step 6).
+-->
+
+<group name="soc_lab,windows,sysmon,">
+  <!-- DET-008: PowerShell with -EncodedCommand (or any abbreviation: -e, -enc, -ec ...) followed by a base64 blob. -->
+  <rule id="100020" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(powershell|pwsh)\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\s[-/]e[a-z]*\s+[A-Za-z0-9+/]{20,}={0,2}(\s|$)</field>
+    <description>DET-008: PowerShell launched with an encoded command line (parent: $(win.eventdata.parentImage))</description>
+    <mitre>
+      <id>T1059.001</id>
+      <id>T1027</id>
+    </mitre>
+  </rule>
+
+  <!-- DET-009: scheduled task creation through schtasks.exe. -->
+  <rule id="100021" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\schtasks\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)[\s/]create(\s|$)</field>
+    <description>DET-009: Scheduled task created with schtasks.exe: $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+  </rule>
+
+  <!-- DET-010: value set under a Run / RunOnce key (Sysmon 13). -->
+  <rule id="100022" level="10">
+    <if_group>sysmon_event_13</if_group>
+    <field name="win.eventdata.targetObject" type="pcre2">(?i)\\Software\\Microsoft\\Windows\\CurrentVersion\\Run(Once)?\\</field>
+    <description>DET-010: Registry Run key value set by $(win.eventdata.image): $(win.eventdata.targetObject)</description>
+    <mitre>
+      <id>T1547.001</id>
+    </mitre>
+  </rule>
+
+  <!-- DET-S1 (stretch): tag discovery binaries (level 3), then alert on a burst from the same parent process. -->
+  <rule id="100024" level="3">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\(whoami|net|net1|ipconfig|systeminfo|nltest|quser|arp|route|netstat|tasklist)\.exe$</field>
+    <description>DET-S1: Discovery command executed: $(win.eventdata.commandLine)</description>
+    <mitre>
+      <id>T1033</id>
+      <id>T1082</id>
+      <id>T1087.001</id>
+      <id>T1016</id>
+    </mitre>
+  </rule>
+
+  <rule id="100025" level="10" frequency="4" timeframe="60" ignore="120">
+    <if_matched_sid>100024</if_matched_sid>
+    <same_field>win.eventdata.parentProcessGuid</same_field>
+    <description>DET-S1: Burst of discovery commands from the same parent process ($(win.eventdata.parentImage))</description>
+    <mitre>
+      <id>T1033</id>
+      <id>T1082</id>
+      <id>T1087.001</id>
+    </mitre>
+  </rule>
+</group>
+
+<group name="soc_lab,syscheck,">
+  <!-- DET-011: executable / script added to C:\Users\Public (FIM). Parent 554 = "File added to the system". -->
+  <rule id="100023" level="10">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">(?i)^c:\\users\\public\\.+\.(exe|dll|ps1|bat|cmd|vbs|js|hta|scr)$</field>
+    <description>DET-011: Executable or script added to C:\Users\Public: $(file)</description>
+    <mitre>
+      <id>T1105</id>
+      <id>T1036.005</id>
+    </mitre>
+  </rule>
+</group>

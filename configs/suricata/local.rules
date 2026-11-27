@@ -1,0 +1,18 @@
+# SOC Home Lab custom Suricata signatures (sid 9000000-9000999 reserved for this lab)
+# Install: /etc/suricata/rules/local.rules and add it under rule-files: in suricata.yaml. Test: suricata -T
+# These are TEST signatures for an isolated lab; tune before any real use.
+
+# 9000001 - SSH connection burst: >=10 SYNs to 22 from one source in 60 s (scan / brute-force precursor)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SOC-LAB SSH connection burst from single source"; flow:to_server; flags:S,12; detection_filter:track by_src, count 10, seconds 60; classtype:attempted-recon; sid:9000001; rev:1;)
+
+# 9000002 - Lab marker user agent (proves HTTP inspection works; not a real-world detection)
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-LAB test marker User-Agent observed"; flow:established,to_server; http.user_agent; content:"SOC-LAB-UA"; nocase; classtype:policy-violation; sid:9000002; rev:1;)
+
+# 9000003 - DNS query for a lab-blocklisted domain
+alert dns any any -> any any (msg:"SOC-LAB DNS query for lab-blocklisted domain evil-c2.example"; dns.query; content:"evil-c2.example"; nocase; endswith; classtype:trojan-activity; sid:9000003; rev:1;)
+
+# 9000004 - Probe for exposed environment files (/.env): a realistic web-recon pattern
+alert http $EXTERNAL_NET any -> $HOME_NET any (msg:"SOC-LAB suspicious probe for /.env"; flow:established,to_server; http.uri; content:"/.env"; nocase; classtype:web-application-attack; sid:9000004; rev:1;)
+
+# 9000005 - Week 6 IOC: DNS query for the INV-04 phishing domain
+alert dns any any -> any any (msg:"SOC-LAB IOC DNS query for INV-04 phishing domain"; dns.query; content:"mzansitrust-secure.example"; nocase; endswith; classtype:trojan-activity; sid:9000005; rev:1;)

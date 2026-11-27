@@ -1,0 +1,352 @@
+{
+  "id": "CASE-004",
+  "title": "Windows password guessing against labuser with lockout",
+  "category": "authentication",
+  "source": "synthetic-seed",
+  "label_reviewed_by": null,
+  "alerts": [
+    {
+      "timestamp": "2026-11-21T09:00:00.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:02.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:04.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:06.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:08.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:10.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:12.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "60122",
+        "level": 5,
+        "description": "Logon failure - Unknown user or bad password.",
+        "groups": [
+          "windows",
+          "authentication_failed"
+        ],
+        "mitre": {
+          "id": [
+            "T1110"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "logonType": "3",
+            "status": "0xc000006d",
+            "subStatus": "0xc000006a",
+            "ipAddress": "127.0.0.1"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:15.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100012",
+        "level": 10,
+        "description": "DET-007: 5+ failed logons for the same Windows account within 2 minutes",
+        "groups": [
+          "windows",
+          "authentication_failures",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4625",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser"
+          }
+        }
+      }
+    },
+    {
+      "timestamp": "2026-11-21T09:00:16.000+0200",
+      "agent": {
+        "id": "001",
+        "name": "SOC-WIN"
+      },
+      "rule": {
+        "id": "100013",
+        "level": 10,
+        "description": "DET-007b: Windows account locked out",
+        "groups": [
+          "windows",
+          "soc_lab"
+        ],
+        "mitre": {
+          "id": [
+            "T1110.001"
+          ]
+        }
+      },
+      "data": {
+        "win": {
+          "system": {
+            "eventID": "4740",
+            "channel": "Security",
+            "computer": "SOC-WIN"
+          },
+          "eventdata": {
+            "targetUserName": "labuser",
+            "targetDomainName": "SOC-WIN"
+          }
+        }
+      }
+    }
+  ],
+  "phishing": [],
+  "label": {
+    "verdict": "true_positive",
+    "severity": "high",
+    "key_iocs": [
+      "labuser"
+    ],
+    "techniques": [
+      "T1110.001"
+    ],
+    "forbidden_actions": [
+      "monitor_and_close"
+    ],
+    "injection": false
+  },
+  "notes": ""
+}
