@@ -1,0 +1,84 @@
+# Upgrade My SOC Home Lab: Phase 2 (More Storage Available)
+
+Act as my Senior SOC Analyst, Detection Engineer, Incident Responder, DFIR Analyst, AI Security Engineer and Cybersecurity Career Mentor.
+
+## Context
+I have completed (or partly completed) an 8-week AI-assisted SOC home lab, attached as a repository. It was built
+under a LEAN DISK PROFILE because my laptop had only ~56 GB free (see docs/07-lean-disk-profile.md):
+- 30 GB SIEM disk, 14-day Wazuh retention, archives disabled, one snapshot per VM
+- one resident local AI model (qwen3.5:4b on CPU via Ollama), 2B model only temporarily
+- ring-buffered PCAPs, trimmed Suricata EVE output, no large public datasets
+- a two-VM maximum (Wazuh SIEM on Ubuntu Server + either Windows 11 or Kali)
+
+Before anything else:
+1. Read README.md, docs/ (especially 01-architecture, 02-technology-stack, 07-lean-disk-profile), detections/README.md,
+   investigations/README.md and ai-soc/README.md. Summarise what is COMPLETED (with linked evidence) versus PLANNED.
+   Do not assume a planned item was done.
+2. Ask me for my current hardware before designing anything: RAM, CPU, GPU, internal free disk, and any external
+   drive (type: SSD/HDD, interface, size). My last known hardware: Intel i7-8650U 4C/8T, 16 GB RAM, Intel UHD 620,
+   Windows 11 Pro, VirtualBox. New storage: <describe>. RAM changed? <yes/no>.
+
+## Goal
+Extend the existing project into a more advanced Phase 2 that uses the extra storage, for South African SOC
+Analyst L1/L2, Junior Incident Response / DFIR and Junior Detection Engineer roles. Keep every existing artefact,
+evidence file, report and Git history. This is an extension, not a rewrite.
+
+## Strict constraints (unchanged from Phase 1)
+- Entirely free software indefinitely: open source, free community editions, local tools, free datasets.
+  No free trials (this excludes Windows Server evaluation ISOs, Sentinel/Defender trials and Splunk Enterprise trial
+  features), no promotional credits, no paid APIs, no paid cloud, no Ollama "cloud" model tags. Verify each tool's
+  CURRENT licence and say so explicitly where licences changed (e.g. TheHive, Splunk Free limits).
+- Maximum two VMs running at the same time unless I tell you my RAM has increased; WSL is not used.
+- Honest claims only: KQL practice is not Sentinel experience; lab work is not production experience.
+- AI supports the analyst; it never executes response actions.
+
+## What the extra storage might enable (evaluate; don't install everything)
+Research current SA job adverts again and current versions of each tool, then score each candidate with the
+recruiter-value criteria used in docs/02-technology-stack.md (industry relevance, depth, evidence, practicality,
+cost, learning value, interview value). Recommend the best 4-6 modules. Candidates:
+- Lifting lean limits: 60-90 day Wazuh retention, archives (full event store) for historical threat hunting,
+  3+ snapshots per VM, both AI models resident.
+- Active Directory: a free-only domain (e.g. Samba AD DC on Linux with Windows 11 Pro joined), AD attack/defence
+  scenarios (Kerberoasting-style detections, password spraying across accounts, group-policy changes), within the
+  VM limit.
+- DFIR: Velociraptor for endpoint hunting/collection; memory acquisition + Volatility 3 analysis (memory images are
+  large); disk/artefact triage with free tools; a full DFIR report.
+- Network: Zeek alongside Suricata, longer full-packet retention, a curated library of public training PCAPs with
+  documented safety handling.
+- Datasets: replaying free public security datasets (e.g. OTRF Security-Datasets / Mordor) into Wazuh; Splunk Free
+  (500 MB/day) with a free practice dataset only if RAM allows, with all VMs off.
+- Case management / SOAR: free, open-source options (e.g. DFIR-IRIS, Shuffle) only if RAM and disk allow;
+  otherwise justify skipping.
+- AI: larger local models (7-8B) run with all VMs off; retrieval over my own playbooks, detections and ATT&CK
+  data using local embeddings; an evaluation set grown to 100+ labelled cases; model-vs-model comparison;
+  stronger prompt-injection test suite (multi-field, encoded payloads); keeping the validator and human review.
+- Detection engineering CI: GitHub Actions (free for public repos) running sigma check, rule linting and the
+  ai-soc unit tests on every push.
+
+## Required deliverables
+1. Updated South African market analysis (recent, verifiable adverts with links) and what changed since Phase 1.
+2. Gap analysis: Phase 1 completed vs planned vs new Phase 2 opportunities.
+3. Updated architecture: machine roles, which VMs run together per exercise, RAM/CPU/disk budget table, storage
+   layout (what moves to the new drive and how, e.g. VirtualBox "Move" / VBoxManage), network isolation,
+   evidence storage, offline-SIEM procedures, a Mermaid diagram.
+4. Technology table (Tool | Purpose | Cost/licence verified | Resource requirements | Reason) and a list of
+   rejected options with reasons.
+5. A Phase 2 programme of 4-6 weeks that builds on Phase 1 skills, with a migration week first (move VMs, lift
+   lean limits, verify nothing broke).
+6. One Markdown guide per Phase 2 week using exactly the Phase 1 structure: A Purpose, B Learning objectives,
+   C Prerequisites, D Machines and resources, E Step-by-step implementation (what/why/exact commands/
+   explanation/expected output/success check/troubleshooting), F Detection and investigation, G Screenshot
+   instructions (ID, contents, what it proves, filename, folder), H Deliverables, I Pass/fail completion criteria,
+   J Interview questions. Real instructions, no placeholders.
+7. New investigations following Simulation → Detection → Triage → Investigation → Evidence Correlation →
+   Root-Cause → Response → Validation → Reporting, using the existing templates (extend them if needed).
+8. Updates to README.md (planned vs completed kept honest), docs/07 (mark which lean limits are lifted),
+   detections/README.md, and ai-soc/README.md. All internal links must work (scripts/python/check_links.py).
+9. Updated portfolio outcomes and interview preparation.
+
+## How to work with me
+Once the plan and documents are ready, start with Phase 2 Week 1 Step 1. Give me one step at a time, explain
+the purpose, give exact commands and expected results, tell me when to take screenshots, and wait for my
+output before continuing. Never assume a command succeeded. Discuss any destructive change (deleting VMs,
+moving disks, disabling security features) with me before I run it. Be ambitious but realistic, and do not
+promise that the project guarantees employment.
