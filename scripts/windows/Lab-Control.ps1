@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Start/stop/status for the SOC lab VMs, enforcing the "max two VMs" rule and the allowed pairs.
 
@@ -76,10 +76,11 @@ switch ($Action) {
       $mem = Get-MemoryPercent
       if ($mem -ge $MaxCommittedPercent) { throw "Host memory at $mem% (limit $MaxCommittedPercent%). Close applications before starting $vm." }
       $type = if ($Headless -contains $vm) { 'headless' } else { 'gui' }
-      Write-Host "  Starting $vm ($type) — host memory $mem%"
+      Write-Host "  Starting $vm ($type) - host memory $mem%"
       & $VBoxManage startvm $vm --type $type | Out-Null
       if ($vm -eq 'SOC-SIEM') { Write-Host "  Waiting 90 s for Wazuh services..."; Start-Sleep 90 }
     }
     Write-Host "Done. Host memory now $(Get-MemoryPercent)%. Dashboard: https://192.168.56.10"
   }
 }
+
