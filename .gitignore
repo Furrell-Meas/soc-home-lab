@@ -28,3 +28,13 @@ desktop.ini
 *-passwords.txt
 wazuh-install-files.tar
 .env
+
+# never publish
+evidence/raw/
+*.tar
+*.ova
+*.vdi
+*.iso
+*.pcap
+wazuh-passwords.txt
+.env
