@@ -17,10 +17,13 @@
   </rule>
 </group>
 
+<!--
 DET-002: member added to local Administrators (Windows 4732).
      Step 1 (Week 2 Part 6): run `net localgroup Administrators w2admin /add` on SOC-WIN and note the built-in rule.id for event 4732.
      Step 2: replace 60154 with that number and REMOVE the comment markers around this group.
      It stays commented out so the file passes `wazuh-analysisd -t` before you have the ID.
+-->
+
 <group name="soc_lab,windows,account_changed,">
   <rule id="100002" level="12">
     <if_sid>60154</if_sid>

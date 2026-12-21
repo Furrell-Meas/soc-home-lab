@@ -1,35 +1,19 @@
-// Week 2 - KQL basics on Azure Data Explorer (free cluster), table WazuhAlerts = sanitised Wazuh alert export.
-// HONEST SCOPE: this is KQL practice on ADX, not Microsoft Sentinel.
+﻿StormEvents
+| where StartTime between (datetime(2007-01-01) .. datetime(2007-02-01))
+| where EventType has "Wind"
+| summarize Events = count(), Damage = sum(DamageProperty) by State
+| top 5 by Events desc
 
-// 1. What is in the table?
-WazuhAlerts
-| take 10
+StormEvents
+| summarize Count = count() by bin(StartTime, 7d), EventType
+| where EventType in ("Flood", "Tornado")
+| render timechart
 
-// 2. Alert volume per rule (top talkers = tuning candidates)
 WazuhAlerts
-| extend RuleId = tostring(rule.id), Level = toint(rule.level), Description = tostring(rule.description)
-| summarize Alerts = count(), MaxLevel = max(Level) by RuleId, Description
+| extend RuleId = tostring(rule.id), Level = toint(rule.level), Agent = tostring(agent.name)
+| summarize Alerts = count(), MaxLevel = max(Level) by RuleId, tostring(rule.description)
 | order by Alerts desc
 
-// 3. High-severity alerts only, newest first
-WazuhAlerts
-| extend Level = toint(rule.level)
-| where Level >= 10
-| project Time = todatetime(timestamp), Agent = tostring(agent.name), RuleId = tostring(rule.id), Description = tostring(rule.description)
-| order by Time desc
-
-// 4. Failed Windows logons per account in 5-minute bins
 WazuhAlerts
 | where tostring(data.win.system.eventID) == "4625"
 | summarize Failures = count() by User = tostring(data.win.eventdata.targetUserName), bin(todatetime(timestamp), 5m)
-| order by Failures desc
-
-// 5. Alerts mapped to MITRE ATT&CK technique IDs (mv-expand turns the array into rows)
-WazuhAlerts
-| extend Techniques = rule.mitre.id
-| mv-expand Technique = Techniques to typeof(string)
-| where isnotempty(Technique)
-| summarize Alerts = count() by Technique
-| order by Alerts desc
-
-// --- Add your own queries below (at least 5), each with a comment explaining the goal ---
